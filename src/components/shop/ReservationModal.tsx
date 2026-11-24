@@ -12,7 +12,7 @@ import { useAuthStore } from '@/store/auth';
 
 interface Props {
   shopId: string;
-  product: { id: string; name: string; price: number; image: string | null };
+  product: { id: string; name: string; price: number | null; hidePrice?: boolean; image: string | null };
   onClose: () => void;
 }
 
@@ -20,7 +20,7 @@ type Step = 'confirm' | 'no-mobile' | 'success';
 
 export default function ReservationModal({ shopId, product, onClose }: Props) {
   const [step, setStep] = useState<Step>('confirm');
-  const [agreedPrice, setAgreedPrice] = useState<string>(product.price.toString());
+  const [agreedPrice, setAgreedPrice] = useState<string>(product.price != null ? product.price.toString() : '');
   const [reservation, setReservation] = useState<{ id: string; expiresAt: string; pin: string | null } | null>(null);
   const [timeLeft, setTimeLeft] = useState('');
   const { user } = useAuthStore();
@@ -78,7 +78,7 @@ export default function ReservationModal({ shopId, product, onClose }: Props) {
               </div>
               <div>
                 <p className="font-semibold text-gray-900">{product.name}</p>
-                <p className="text-sm text-gray-500">Listed at {formatPrice(product.price)}</p>
+                {product.price != null && <p className="text-sm text-gray-500">Listed at {formatPrice(product.price)}</p>}
               </div>
             </div>
 

@@ -13,6 +13,7 @@ import toast from 'react-hot-toast';
 import api from '@/lib/api';
 import { formatPrice } from '@/lib/utils';
 import GlassCard from '@/components/ui/GlassCard';
+import GetPricingButton from '@/components/ui/GetPricingButton';
 import { useCategories } from '@/hooks/useCategories';
 import { useAuthStore } from '@/store/auth';
 import ReservationModal from '@/components/shop/ReservationModal';
@@ -48,14 +49,15 @@ export default function ProductPageClient({ id }: { id: string }) {
   const images: string[] = product.images?.length ? product.images : product.image ? [product.image] : [];
   const activeImage = images[Math.min(activeImageIndex, images.length - 1)];
 
-  const discount = product.mrp && product.mrp > product.price
+  const hidePrice = !!product.hidePrice;
+  const discount = !hidePrice && product.mrp && product.mrp > product.price
     ? Math.round((1 - product.price / product.mrp) * 100)
     : null;
   const whatsappMessage = [
     'Hi! I found this product on RadiuYes and want to know if it is available:',
     '',
     `*${product.name}*`,
-    `Price: ${formatPrice(product.price)}${product.mrp && product.mrp > product.price ? ` (MRP ${formatPrice(product.mrp)}, ${discount}% off)` : ''}`,
+    hidePrice ? 'Could you share the price?' : `Price: ${formatPrice(product.price)}${product.mrp && product.mrp > product.price ? ` (MRP ${formatPrice(product.mrp)}, ${discount}% off)` : ''}`,
     product.sku ? `SKU: #${product.sku}` : '',
     product.description ? `Details: ${String(product.description).replace(/\s+/g, ' ').slice(0, 150)}` : '',
     product.tags?.length > 0 ? `Variants/tags: ${product.tags.join(', ')}` : '',
@@ -123,9 +125,15 @@ export default function ProductPageClient({ id }: { id: string }) {
             )}
 
             <div className="flex items-center gap-3 mt-4">
-              <span className="text-4xl font-black" style={{ color: 'var(--foreground)' }}>{formatPrice(product.price)}</span>
-              {product.mrp && product.mrp > product.price && (
-                <span className="text-lg line-through" style={{ color: 'var(--text-subtle)' }}>{formatPrice(product.mrp)}</span>
+              {hidePrice ? (
+                <GetPricingButton number={shop.whatsapp || shop.phone} item={product.name} seller={shop.name} />
+              ) : (
+                <>
+                  <span className="text-4xl font-black" style={{ color: 'var(--foreground)' }}>{formatPrice(product.price)}</span>
+                  {product.mrp && product.mrp > product.price && (
+                    <span className="text-lg line-through" style={{ color: 'var(--text-subtle)' }}>{formatPrice(product.mrp)}</span>
+                  )}
+                </>
               )}
             </div>
 
@@ -248,7 +256,7 @@ export default function ProductPageClient({ id }: { id: string }) {
                 image={p.image}
                 fallbackEmoji={ICONS[p.category] || '🛍️'}
                 title={p.name}
-                price={formatPrice(p.price)}
+                price={p.hidePrice ? 'Get pricing' : formatPrice(p.price)}
                 tint={i + 1}
                 muted={!p.inStock}
               />

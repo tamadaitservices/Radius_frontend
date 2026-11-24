@@ -1,5 +1,6 @@
 'use client';
 
+import GetPricingButton from '@/components/ui/GetPricingButton';
 import { useQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -203,8 +204,12 @@ export default function ShopPageClient({ id }: { id: string }) {
                     <p className="text-xs font-mono mt-0.5" style={{ color: 'var(--text-subtle)' }}>#{product.sku}</p>
                   )}
                   <div className="flex items-center justify-between mt-1">
-                    <p className="text-sm font-black" style={{ color: 'var(--foreground)' }}>{formatPrice(product.price)}</p>
-                    {product.mrp && product.mrp > product.price && (
+                    {product.hidePrice ? (
+                      <GetPricingButton number={shop.whatsapp || shop.phone} item={product.name} seller={shop.name} size="sm" />
+                    ) : (
+                      <p className="text-sm font-black" style={{ color: 'var(--foreground)' }}>{formatPrice(product.price)}</p>
+                    )}
+                    {!product.hidePrice && product.mrp && product.mrp > product.price && (
                       <p className="text-xs line-through" style={{ color: 'var(--text-subtle)' }}>{formatPrice(product.mrp)}</p>
                     )}
                   </div>

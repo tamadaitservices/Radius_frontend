@@ -20,7 +20,7 @@ interface ShopCardProps {
     reviewCount: number;
     coverImage: string | null;
     category: string;
-    products: Array<{ id: string; name: string; price: number; image: string | null; inStock: boolean }>;
+    products: Array<{ id: string; name: string; price: number | null; hidePrice?: boolean; image: string | null; inStock: boolean }>;
   };
 }
 
@@ -101,7 +101,7 @@ export default function ShopCard({ shop }: ShopCardProps) {
                 )}
               </span>
               <span className="text-[11px] font-semibold truncate max-w-[88px]" style={{ color: 'var(--foreground)' }}>{p.name}</span>
-              <span className="text-[11px] font-black" style={{ color: 'var(--foreground)' }}>{formatPrice(p.price)}</span>
+              <span className="text-[11px] font-black" style={{ color: 'var(--foreground)' }}>{p.hidePrice || p.price == null ? 'Ask price' : formatPrice(p.price)}</span>
             </Link>
           ))}
         </div>

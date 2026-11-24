@@ -100,7 +100,7 @@ export default function VendorDashboard() {
   // Product form
   const [showProductForm, setShowProductForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
-  const [productForm, setProductForm] = useState({ name:'', description:'', price:'', mrp:'', tags:'', reservationEnabled: true });
+  const [productForm, setProductForm] = useState({ name:'', description:'', price:'', mrp:'', tags:'', reservationEnabled: true, hidePrice: false });
   const productImageRef = useRef<Record<string, HTMLInputElement | null>>({});
   const newProductImageRef = useRef<HTMLInputElement | null>(null);
   const [newProductImageFile, setNewProductImageFile] = useState<File | null>(null);
@@ -270,6 +270,7 @@ export default function VendorDashboard() {
         mrp: productForm.mrp ? parseFloat(productForm.mrp) : undefined,
         tags: productForm.tags || undefined,
         reservationEnabled: productForm.reservationEnabled,
+        hidePrice: productForm.hidePrice,
       });
       if (newProductImageFile) {
         const fd = new FormData(); fd.append('image', newProductImageFile);
@@ -280,7 +281,7 @@ export default function VendorDashboard() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['vendor-products', shopId] });
       setShowProductForm(false);
-      setProductForm({ name:'', description:'', price:'', mrp:'', tags:'', reservationEnabled: true });
+      setProductForm({ name:'', description:'', price:'', mrp:'', tags:'', reservationEnabled: true, hidePrice: false });
       setNewProductImageFile(null); setNewProductImagePreview(null);
       toast.success('Product added!');
     },
@@ -295,6 +296,7 @@ export default function VendorDashboard() {
       mrp: productForm.mrp ? parseFloat(productForm.mrp) : undefined,
       tags: productForm.tags || undefined,
       reservationEnabled: productForm.reservationEnabled,
+      hidePrice: productForm.hidePrice,
     }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['vendor-products', shopId] });
@@ -346,7 +348,7 @@ export default function VendorDashboard() {
 
   const openEditProduct = (p: any) => {
     setEditingProduct(p);
-    setProductForm({ name: p.name, description: p.description ?? '', price: String(p.price), mrp: p.mrp ? String(p.mrp) : '', tags: p.tags?.join(', ') ?? '', reservationEnabled: p.reservationEnabled ?? true });
+    setProductForm({ name: p.name, description: p.description ?? '', price: String(p.price), mrp: p.mrp ? String(p.mrp) : '', tags: p.tags?.join(', ') ?? '', reservationEnabled: p.reservationEnabled ?? true, hidePrice: !!p.hidePrice });
     setShowProductForm(true);
   };
 
@@ -720,7 +722,7 @@ export default function VendorDashboard() {
               <div className="flex items-center justify-between">
                 <p className="text-sm text-gray-500">{products?.length ?? 0} products</p>
                 <button
-                  onClick={() => { setEditingProduct(null); setProductForm({ name:'', description:'', price:'', mrp:'', tags:'', reservationEnabled: true }); setNewProductImageFile(null); setNewProductImagePreview(null); setShowProductForm(true); }}
+                  onClick={() => { setEditingProduct(null); setProductForm({ name:'', description:'', price:'', mrp:'', tags:'', reservationEnabled: true, hidePrice: false }); setNewProductImageFile(null); setNewProductImagePreview(null); setShowProductForm(true); }}
                   className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-bold">
                   <Plus size={15} /> Add Product
                 </button>
@@ -779,6 +781,18 @@ export default function VendorDashboard() {
                         />
                         Allow customers to reserve this item
                       </label>
+                      <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 cursor-pointer mt-2">
+                        <input
+                          type="checkbox"
+                          checked={productForm.hidePrice}
+                          onChange={e => setProductForm(f => ({ ...f, hidePrice: e.target.checked }))}
+                          className="w-4 h-4 accent-green-600"
+                        />
+                        Don&apos;t show the price to customers
+                      </label>
+                      {productForm.hidePrice && (
+                        <p className="text-xs text-gray-500 mt-1">Customers will see a <strong>Get pricing</strong> button that opens WhatsApp to your shop number. You still need a price for your own billing; it is never shown to them.</p>
+                      )}
                       {!categoryAllowsReservation && (
                         <p className="text-xs text-red-500 mt-1">Reservations are disabled for this shop&apos;s category by the admin.</p>
                       )}
@@ -826,7 +840,7 @@ export default function VendorDashboard() {
                                 </span>
                               </div>
                               <div className="flex items-center gap-2 mt-0.5">
-                                <p className="text-sm font-bold text-green-700">₹{p.price}</p>
+                                <p className="text-sm font-bold text-green-700">₹{p.price}{p.hidePrice && <span className="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 align-middle">hidden</span>}</p>
                                 {p.mrp && <p className="text-xs text-gray-400 line-through">₹{p.mrp}</p>}
                                 {p.mrp && p.mrp > p.price && (
                                   <span className="text-xs font-bold text-amber-600">{Math.round((1 - p.price / p.mrp) * 100)}% off</span>

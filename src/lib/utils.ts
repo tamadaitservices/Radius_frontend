@@ -37,3 +37,10 @@ export const LISTING_CONDITION_LABELS: Record<string, string> = {
   USED_FAIR: 'Used - Fair',
 };
 
+
+/** wa.me link for an Indian mobile number (10 digits, or already with 91), or null if there is no usable number. */
+export function whatsappUrl(number: string | null | undefined, text: string): string | null {
+  const digits = (number ?? '').replace(/\D/g, '');
+  const full = digits.length === 10 ? `91${digits}` : digits.length === 12 && digits.startsWith('91') ? digits : '';
+  return full ? `https://wa.me/${full}?text=${encodeURIComponent(text)}` : null;
+}

@@ -9,6 +9,7 @@ import { ArrowLeft, MapPin, Clock, Star, Loader2, CalendarCheck } from 'lucide-r
 import api from '@/lib/api';
 import { useCategories } from '@/hooks/useCategories';
 import { useAuthStore } from '@/store/auth';
+import GetPricingButton from '@/components/ui/GetPricingButton';
 import { offeringPrice, type ServiceOffering } from '@/lib/services';
 
 interface Review { id: string; rating: number; comment: string | null; reply: string | null; userName: string }
@@ -28,6 +29,8 @@ interface Provider {
   reviewCount: number;
   completedJobs: number;
   offerings: ServiceOffering[];
+  /** WhatsApp number to ask for prices; present only when some price is on request. */
+  pricingWhatsapp: string | null;
   reviews: Review[];
 }
 
@@ -89,7 +92,11 @@ export default function ServiceProviderPage({ params }: { params: Promise<{ id: 
                   <p className="font-semibold text-sm" style={{ color: 'var(--foreground)' }}>{o.title}</p>
                   {o.description && <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{o.description}</p>}
                 </div>
-                <p className="text-sm font-bold" style={{ color: 'var(--brand-ink)' }}>{offeringPrice(o)}</p>
+                {o.hidePrice || o.price == null ? (
+                  <GetPricingButton number={p.pricingWhatsapp} item={o.title} seller={p.name} size="sm" />
+                ) : (
+                  <p className="text-sm font-bold" style={{ color: 'var(--brand-ink)' }}>{offeringPrice(o)}</p>
+                )}
               </div>
             ))}
           </div>

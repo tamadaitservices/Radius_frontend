@@ -9,7 +9,8 @@ import { useLocation } from '@/hooks/useLocation';
 interface FeaturedProduct {
   id: string;
   name: string;
-  price: number;
+  price: number | null;
+  hidePrice?: boolean;
   mrp: number | null;
   image: string | null;
   category: string | null;
@@ -41,7 +42,7 @@ export default function FeaturedProducts() {
   const locationLabel = location.label || (location.isDefault ? 'Vijayawada' : 'your area');
 
   const discount = (p: FeaturedProduct) =>
-    p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : null;
+    !p.hidePrice && p.price != null && p.mrp && p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : null;
 
   return (
     <section>
@@ -62,7 +63,7 @@ export default function FeaturedProducts() {
                 fallbackEmoji="📦"
                 title={product.name}
                 subtitle={product.shop.name}
-                price={`₹${product.price.toLocaleString('en-IN')}`}
+                price={product.hidePrice || product.price == null ? 'Get pricing' : `₹${product.price.toLocaleString('en-IN')}`}
                 badge={pct ? <Pill tone="brand">-{pct}%</Pill> : undefined}
                 tint={i + 1}
               />
