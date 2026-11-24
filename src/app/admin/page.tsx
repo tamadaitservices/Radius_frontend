@@ -84,11 +84,12 @@ const NAV_GROUPS = [
 ];
 
 const BANNER_MODULES = [
-  { value: 'shops', label: 'Shops (home)' },
-  { value: 'preowned', label: 'Resale' },
-  { value: 'places', label: 'Places' },
-  { value: 'food', label: 'Food' },
+  { value: 'all', label: 'All (home, first tab)' },
+  { value: 'shops', label: 'Shops' },
   { value: 'services', label: 'Services' },
+  { value: 'preowned', label: 'Resale' },
+  { value: 'food', label: 'Food' },
+  { value: 'places', label: 'Places' },
 ];
 
 const GRADIENTS = [

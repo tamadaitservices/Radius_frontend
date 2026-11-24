@@ -9,6 +9,7 @@ import { useLocation } from '@/hooks/useLocation';
 import { useRadiusStore } from '@/store/radius';
 import { useHomeModeStore, type HomeMode } from '@/store/homeMode';
 import RadiusMapControl from '@/components/home/RadiusMapControl';
+import PromoBanners from '@/components/home/PromoBanners';
 
 interface FeedItem {
   id: string;
@@ -46,6 +47,7 @@ export default function AllFeed() {
 
   return (
     <div className="space-y-6">
+      <PromoBanners module="all" />
       <div>
         <h1 className="text-2xl font-black flex items-center gap-2" style={{ color: 'var(--foreground)' }}>
           <LayoutGrid size={22} style={{ color: 'var(--brand-ink)' }} /> What&apos;s new near you
