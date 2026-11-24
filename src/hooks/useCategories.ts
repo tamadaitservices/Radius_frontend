@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '@/lib/api';
 
-export type CategoryModule = 'shops' | 'preowned' | 'places' | 'food';
+export type CategoryModule = 'shops' | 'preowned' | 'places' | 'food' | 'services';
 
 export interface Category {
   id: string;
@@ -14,6 +14,8 @@ export interface Category {
   sortOrder: number;
   isActive: boolean;
   reservationEnabled: boolean;
+  // Services only: id of the parent category (null/absent = top-level).
+  parentId?: string | null;
 }
 
 // Each module (shops, Resale = preowned, places, food) has its own admin-managed category list.

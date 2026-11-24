@@ -35,7 +35,8 @@ export default function VendorLoginPage() {
     localStorage.setItem('accessToken', data.accessToken);
     localStorage.setItem('refreshToken', data.refreshToken);
     toast.success(`Welcome back, ${data.vendor.name}!`);
-    router.push('/vendor/dashboard');
+    // Service-only vendors have no shop here; their tools live in the mobile app.
+    router.push(data.vendor.businessType === 'SERVICE' ? '/vendor/mobile-app' : '/vendor/dashboard');
   }
 
   // OTP flow — step 1: send OTP

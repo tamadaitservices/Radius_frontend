@@ -55,7 +55,7 @@ const FALLBACK_BANNERS: Banner[] = [
   },
 ];
 
-export type BannerModule = 'shops' | 'preowned' | 'places' | 'food';
+export type BannerModule = 'shops' | 'preowned' | 'places' | 'food' | 'services';
 
 export default function PromoBanners({ module = 'shops' }: { module?: BannerModule }) {
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);

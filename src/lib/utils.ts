@@ -14,6 +14,11 @@ export function formatPrice(amount: number): string {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
 }
 
+/** "₹35,000" for a fixed price, "₹35,000 – ₹60,000" when the seller enabled an expected range. */
+export function formatListingPrice(l: { price: number; priceRangeEnabled?: boolean; priceMax?: number | null }): string {
+  return l.priceRangeEnabled && l.priceMax ? `${formatPrice(l.price)} – ${formatPrice(l.priceMax)}` : formatPrice(l.price);
+}
+
 export function getTimeLeft(expiresAt: string): string {
   const diff = new Date(expiresAt).getTime() - Date.now();
   if (diff <= 0) return 'Expired';

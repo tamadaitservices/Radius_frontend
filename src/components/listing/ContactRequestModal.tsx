@@ -7,11 +7,11 @@ import { X, Phone, Clock, AlertCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import api from '@/lib/api';
-import { formatPrice } from '@/lib/utils';
+import { formatPrice, formatListingPrice } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
 
 interface Props {
-  listing: { id: string; title: string; price: number; images: string[] };
+  listing: { id: string; title: string; price: number; priceRangeEnabled?: boolean; priceMax?: number | null; images: string[] };
   onClose: () => void;
 }
 
@@ -77,7 +77,7 @@ export default function ContactRequestModal({ listing, onClose }: Props) {
               </div>
               <div>
                 <p className="font-semibold text-gray-900">{listing.title}</p>
-                <p className="text-sm text-gray-500">Listed at {formatPrice(listing.price)}</p>
+                <p className="text-sm text-gray-500">{listing.priceRangeEnabled ? 'Expected' : 'Listed at'} {formatListingPrice(listing)}</p>
               </div>
             </div>
 

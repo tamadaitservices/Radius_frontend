@@ -121,6 +121,14 @@ export default function VendorDashboard() {
     else if (user.role !== 'VENDOR') router.push('/');
   }, [user, hasHydrated]);
 
+  // Service-only accounts have no shop here: send them to the page that points at the mobile app.
+  useEffect(() => {
+    if (!user || user.role !== 'VENDOR') return;
+    api.get('/api/vendor/profile')
+      .then((res) => { if (res.data?.businessType === 'SERVICE') router.replace('/vendor/mobile-app'); })
+      .catch(() => {});
+  }, [user?.id]);
+
   // Pusher real-time reservation notifications
   useEffect(() => {
     const key = process.env.NEXT_PUBLIC_PUSHER_KEY;

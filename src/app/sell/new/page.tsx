@@ -1,5 +1,6 @@
 'use client';
 
+import PriceFields, { priceRangeError } from '@/components/listing/PriceFields';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -26,7 +27,7 @@ export default function NewListingPage() {
   const [uploading, setUploading] = useState(false);
 
   const [form, setForm] = useState({
-    title: '', description: '', price: '', category: '', condition: 'USED_GOOD',
+    title: '', description: '', price: '', priceMax: '', priceRangeEnabled: false, category: '', condition: 'USED_GOOD',
     area: '', city: 'Vijayawada',
   });
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
@@ -38,6 +39,7 @@ export default function NewListingPage() {
         ...form,
         category: form.category || CATEGORIES[0],
         price: parseFloat(form.price),
+        priceMax: form.priceRangeEnabled ? parseFloat(form.priceMax) : undefined,
         latitude: location.lat,
         longitude: location.lng,
       });
@@ -68,7 +70,7 @@ export default function NewListingPage() {
 
   if (!isCustomer) return null;
 
-  const valid = form.title.length >= 2 && form.price && Number(form.price) > 0 && form.area.length >= 1;
+  const valid = form.title.length >= 2 && !priceRangeError(form.price, form.priceMax, form.priceRangeEnabled) && form.area.length >= 1;
 
   if (createdId) {
     return (
@@ -124,10 +126,12 @@ export default function NewListingPage() {
         <input value={form.title} onChange={set('title')} placeholder="What are you selling? *" className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none" />
         <textarea value={form.description} onChange={set('description')} placeholder="Description (optional)" rows={3} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none resize-none" />
 
-        <div className="relative">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">₹</span>
-          <input type="number" value={form.price} onChange={set('price')} placeholder="Price *" className="w-full pl-7 pr-3 py-2.5 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none" />
-        </div>
+        <PriceFields
+          price={form.price} priceMax={form.priceMax} rangeEnabled={form.priceRangeEnabled}
+          onPrice={(v) => setForm((f) => ({ ...f, price: v }))}
+          onPriceMax={(v) => setForm((f) => ({ ...f, priceMax: v }))}
+          onToggle={(v) => setForm((f) => ({ ...f, priceRangeEnabled: v }))}
+        />
 
         <div className="grid grid-cols-2 gap-2">
           <select value={form.category || CATEGORIES[0] || ''} onChange={set('category')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none">

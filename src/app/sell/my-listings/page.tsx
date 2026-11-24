@@ -1,12 +1,13 @@
 'use client';
 
+import PriceFields, { priceRangeError } from '@/components/listing/PriceFields';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Image from 'next/image';
 import { Pencil, Trash2, Loader2, Camera, Check, X as XIcon, Clock } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
-import { formatPrice, LISTING_CONDITION_LABELS } from '@/lib/utils';
+import { formatPrice, formatListingPrice, LISTING_CONDITION_LABELS } from '@/lib/utils';
 import { useCategories } from '@/hooks/useCategories';
 import { useCustomerGuard } from '@/hooks/useCustomerGuard';
 
@@ -17,6 +18,8 @@ interface Listing {
   title: string;
   description: string | null;
   price: number;
+  priceRangeEnabled?: boolean;
+  priceMax?: number | null;
   category: string;
   condition: string;
   area: string;
@@ -32,13 +35,22 @@ function EditForm({ listing, onDone }: { listing: Listing; onDone: () => void })
   const CATEGORIES = categoryRows.map((c) => c.key);
   const [form, setForm] = useState({
     title: listing.title, description: listing.description ?? '', price: listing.price.toString(),
+    priceMax: listing.priceMax?.toString() ?? '', priceRangeEnabled: !!listing.priceRangeEnabled,
     category: listing.category, condition: listing.condition, area: listing.area,
   });
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
+  const priceProblem = priceRangeError(form.price, form.priceMax, form.priceRangeEnabled);
 
   const save = useMutation({
-    mutationFn: async () => api.patch(`/api/listings/${listing.id}`, { ...form, price: parseFloat(form.price) }),
+    mutationFn: async () => {
+      if (priceProblem) throw { response: { data: { error: priceProblem } } };
+      return api.patch(`/api/listings/${listing.id}`, {
+        ...form,
+        price: parseFloat(form.price),
+        priceMax: form.priceRangeEnabled ? parseFloat(form.priceMax) : null,
+      });
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['my-listings'] });
       qc.invalidateQueries({ queryKey: ['listings-nearby'] });
@@ -53,13 +65,14 @@ function EditForm({ listing, onDone }: { listing: Listing; onDone: () => void })
       <h3 className="font-bold text-gray-900">Edit Listing</h3>
       <input value={form.title} onChange={set('title')} placeholder="Title" className="w-full px-3 py-2 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none" />
       <textarea value={form.description} onChange={set('description')} placeholder="Description" rows={2} className="w-full px-3 py-2 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none resize-none" />
-      <div className="grid grid-cols-2 gap-2">
-        <div className="relative">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">₹</span>
-          <input type="number" value={form.price} onChange={set('price')} placeholder="Price" className="w-full pl-7 pr-3 py-2 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none" />
-        </div>
+      <PriceFields
+        compact
+        price={form.price} priceMax={form.priceMax} rangeEnabled={form.priceRangeEnabled}
+        onPrice={(v) => setForm((f) => ({ ...f, price: v }))}
+        onPriceMax={(v) => setForm((f) => ({ ...f, priceMax: v }))}
+        onToggle={(v) => setForm((f) => ({ ...f, priceRangeEnabled: v }))}
+      />
         <input value={form.area} onChange={set('area')} placeholder="Area" className="w-full px-3 py-2 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none" />
-      </div>
       <div className="grid grid-cols-2 gap-2">
         <select value={form.category} onChange={set('category')} className="w-full px-3 py-2 border-2 border-gray-200 rounded-2xl text-sm focus:border-[var(--brand)] focus:outline-none">
           {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
@@ -230,7 +243,7 @@ export default function MyListingsPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-bold text-gray-900 text-sm">{l.title}</p>
-                      <p className="font-black text-gray-900 mt-0.5">{formatPrice(l.price)}</p>
+                      <p className="font-black text-gray-900 mt-0.5">{formatListingPrice(l)}</p>
                       <div className="flex items-center gap-2 mt-1">
                         <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
                           l.status === 'AVAILABLE' ? 'bg-green-100 text-green-700' :

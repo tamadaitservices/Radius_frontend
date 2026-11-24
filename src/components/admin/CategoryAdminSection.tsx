@@ -6,13 +6,14 @@ import { Loader2, Tags, Pencil, Trash2, ToggleLeft, ToggleRight, CalendarCheck, 
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
 
-type Module = 'shops' | 'preowned' | 'places' | 'food';
+type Module = 'shops' | 'preowned' | 'places' | 'food' | 'services';
 
 const MODULES: { key: Module; label: string }[] = [
   { key: 'shops', label: 'Shops' },
   { key: 'preowned', label: 'Resale' },
   { key: 'places', label: 'Places' },
   { key: 'food', label: 'Food' },
+  { key: 'services', label: 'Services' },
 ];
 
 interface CategoryRow {
@@ -24,9 +25,11 @@ interface CategoryRow {
   sortOrder: number;
   isActive: boolean;
   reservationEnabled: boolean;
+  parentId?: string | null;
 }
 
-const EMPTY_FORM = { key: '', label: '', icon: '🏪', sortOrder: '' };
+// parentId is only used by the Services module ('' = top-level).
+const EMPTY_FORM = { key: '', label: '', icon: '🏪', sortOrder: '', parentId: '' };
 
 export default function CategoryAdminSection() {
   const qc = useQueryClient();
@@ -40,6 +43,21 @@ export default function CategoryAdminSection() {
     queryFn: async () => (await api.get('/api/categories/admin/all', { params: { module } })).data as CategoryRow[],
   });
 
+  const inputCls = 'px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800';
+
+  // Services: show each sub-category right under its parent. Other modules stay a flat list.
+  const topLevel = (categories ?? []).filter((c) => !c.parentId);
+  const parentLabel = (id?: string | null) => (categories ?? []).find((c) => c.id === id)?.label;
+  const ordered = module === 'services' && categories
+    ? topLevel.flatMap((p) => [p, ...categories.filter((c) => c.parentId === p.id)])
+    : categories;
+  const parentSelect = (value: string, onChange: (v: string) => void, selfId?: string) => (
+    <select value={value} onChange={(e) => onChange(e.target.value)} className={inputCls}>
+      <option value="">Top-level category</option>
+      {topLevel.filter((p) => p.id !== selfId).map((p) => <option key={p.id} value={p.id}>Under: {p.label}</option>)}
+    </select>
+  );
+
   const invalidate = () => {
     qc.invalidateQueries({ queryKey: ['admin-categories'] });
     qc.invalidateQueries({ queryKey: ['categories'] });
@@ -52,6 +70,7 @@ export default function CategoryAdminSection() {
       label: form.label,
       icon: form.icon || undefined,
       sortOrder: form.sortOrder ? Number(form.sortOrder) : undefined,
+      parentId: module === 'services' && form.parentId ? form.parentId : undefined,
     }),
     onSuccess: () => {
       toast.success('Category created.');
@@ -67,6 +86,7 @@ export default function CategoryAdminSection() {
       label: editForm.label,
       icon: editForm.icon || undefined,
       sortOrder: editForm.sortOrder === '' ? undefined : Number(editForm.sortOrder),
+      ...(module === 'services' ? { parentId: editForm.parentId || null } : {}),
     }),
     onSuccess: () => {
       toast.success('Saved.');
@@ -101,10 +121,8 @@ export default function CategoryAdminSection() {
 
   const startEdit = (c: CategoryRow) => {
     setEditing(c);
-    setEditForm({ key: c.key, label: c.label, icon: c.icon, sortOrder: String(c.sortOrder) });
+    setEditForm({ key: c.key, label: c.label, icon: c.icon, sortOrder: String(c.sortOrder), parentId: c.parentId ?? '' });
   };
-
-  const inputCls = 'px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800';
 
   return (
     <div className="space-y-5">
@@ -153,6 +171,9 @@ export default function CategoryAdminSection() {
             className={inputCls}
           />
         </div>
+        {module === 'services' && (
+          <div className="mt-3 sm:w-1/2">{parentSelect(form.parentId, (v) => setForm((p) => ({ ...p, parentId: v })))}</div>
+        )}
         <button
           onClick={() => createCategory.mutate()}
           disabled={!form.key.trim() || !form.label.trim() || createCategory.isPending}
@@ -173,8 +194,8 @@ export default function CategoryAdminSection() {
           </div>
         ) : (
           <div className="space-y-3">
-            {categories.map((c) => (
-              <div key={c.id} className={`bg-white rounded-2xl border border-gray-100 p-4 shadow-sm ${!c.isActive ? 'opacity-60' : ''}`}>
+            {(ordered ?? []).map((c) => (
+              <div key={c.id} className={`bg-white rounded-2xl border border-gray-100 p-4 shadow-sm ${!c.isActive ? 'opacity-60' : ''} ${c.parentId ? 'ml-8' : ''}`}>
                 {editing?.id === c.id ? (
                   <div className="space-y-3">
                     <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -183,6 +204,9 @@ export default function CategoryAdminSection() {
                       <input value={editForm.label} onChange={(e) => setEditForm((p) => ({ ...p, label: e.target.value }))} placeholder="Label" className={inputCls} />
                       <input value={editForm.sortOrder} onChange={(e) => setEditForm((p) => ({ ...p, sortOrder: e.target.value.replace(/\D/g, '') }))} placeholder="Sort order" className={inputCls} />
                     </div>
+                    {module === 'services' && (
+                      <div className="sm:w-1/2">{parentSelect(editForm.parentId, (v) => setEditForm((p) => ({ ...p, parentId: v })), c.id)}</div>
+                    )}
                     <div className="flex gap-2">
                       <button
                         onClick={() => updateCategory.mutate(c.id)}
@@ -212,7 +236,7 @@ export default function CategoryAdminSection() {
                           <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white bg-red-400">Reservations off</span>
                         )}
                       </div>
-                      <p className="text-xs text-gray-400 mt-0.5">Sort order {c.sortOrder}</p>
+                      <p className="text-xs text-gray-400 mt-0.5">Sort order {c.sortOrder}{c.parentId ? ` · under ${parentLabel(c.parentId) ?? '—'}` : module === 'services' ? ' · top-level' : ''}</p>
                     </div>
                     <div className="flex items-center gap-2 flex-shrink-0">
                       {module === 'shops' && <button

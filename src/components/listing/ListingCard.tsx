@@ -1,7 +1,7 @@
 'use client';
 
 import GlassCard, { Pill } from '@/components/ui/GlassCard';
-import { formatDistance, formatPrice, LISTING_CONDITION_LABELS } from '@/lib/utils';
+import { formatDistance, formatListingPrice, LISTING_CONDITION_LABELS } from '@/lib/utils';
 import { useCategories } from '@/hooks/useCategories';
 
 interface ListingCardProps {
@@ -9,6 +9,8 @@ interface ListingCardProps {
     id: string;
     title: string;
     price: number;
+    priceRangeEnabled?: boolean;
+    priceMax?: number | null;
     category: string;
     condition: string;
     area: string;
@@ -34,7 +36,7 @@ export default function ListingCard({ listing, index = 0 }: ListingCardProps) {
       fallbackEmoji={icons[listing.category] || '📦'}
       title={listing.title}
       subtitle={meta}
-      price={formatPrice(listing.price)}
+      price={formatListingPrice(listing)}
       badge={<Pill>{LISTING_CONDITION_LABELS[listing.condition] || listing.condition}</Pill>}
       badgeRight={sold ? <Pill tone="dark">Sold</Pill> : undefined}
       tint={index + 1}

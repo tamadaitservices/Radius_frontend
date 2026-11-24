@@ -8,12 +8,13 @@ import {
   ImagePlus, Trash2, ToggleLeft, ToggleRight, CheckCircle, XCircle,
   Loader2, LogOut, ChevronRight, Menu, X, Search,
   MapPin, Megaphone, BookOpen, Globe, Plus, Pencil, Save, Package, Download, Upload, Sun, Moon, Settings, Eye, EyeOff,
-  Bell, Send, UserCheck, Building2, UsersRound, Tag, Tags, Landmark, UtensilsCrossed
+  Bell, Send, UserCheck, Building2, UsersRound, Tag, Tags, Landmark, UtensilsCrossed, Wrench
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import AdminModal from '@/components/admin/AdminModal';
 import PlaceAdminSection from '@/components/admin/PlaceAdminSection';
 import CategoryAdminSection from '@/components/admin/CategoryAdminSection';
+import ServiceAdminSection from '@/components/admin/ServiceAdminSection';
 import { useCategories } from '@/hooks/useCategories';
 
 const ZoneMap = dynamic(() => import('@/components/admin/ZoneMap'), { ssr: false, loading: () => <div className="h-96 rounded-xl bg-gray-100 animate-pulse" /> });
@@ -25,7 +26,7 @@ import { useAuthStore } from '@/store/auth';
 import { cropImage } from '@/lib/cropImage';
 import { specHint } from '@/lib/imageSpecs';
 
-type Section = 'dashboard' | 'vendors' | 'shops' | 'categories' | 'listings' | 'places' | 'food' | 'banners' | 'users' | 'reservations' | 'zones' | 'products' | 'reviews' | 'settings' | 'notifications';
+type Section = 'dashboard' | 'vendors' | 'shops' | 'categories' | 'listings' | 'places' | 'food' | 'services' | 'banners' | 'users' | 'reservations' | 'zones' | 'products' | 'reviews' | 'settings' | 'notifications';
 
 interface NavItem {
   id: Section;
@@ -56,6 +57,7 @@ const NAV_GROUPS = [
       { id: 'listings' as Section, label: 'Listings', icon: <Tag size={18} /> },
       { id: 'places' as Section, label: 'Places', icon: <Landmark size={18} /> },
       { id: 'food' as Section, label: 'Food', icon: <UtensilsCrossed size={18} /> },
+      { id: 'services' as Section, label: 'Services', icon: <Wrench size={18} /> },
     ],
   },
   {
@@ -86,6 +88,7 @@ const BANNER_MODULES = [
   { value: 'preowned', label: 'Resale' },
   { value: 'places', label: 'Places' },
   { value: 'food', label: 'Food' },
+  { value: 'services', label: 'Services' },
 ];
 
 const GRADIENTS = [
@@ -909,7 +912,7 @@ export default function AdminPage() {
                         <div className="w-7 h-7 rounded-lg flex items-center justify-center text-white text-xs font-bold flex-shrink-0" style={{ background: '#8b5cf6' }}>{v.name?.[0] ?? '?'}</div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-semibold text-gray-800 truncate">{v.name}</p>
-                          <p className="text-xs text-gray-400">{v.shopName}</p>
+                          <p className="text-xs text-gray-400">{v.shopName}{v.businessType && v.businessType !== 'SHOP' && <span className="ml-1.5 font-bold text-teal-600">· {v.businessType === 'SERVICE' ? 'Services' : 'Shop + Services'}</span>}</p>
                         </div>
                         <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${v.isVerified ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-600'}`}>{v.isVerified ? 'Verified' : 'Pending'}</span>
                       </div>
@@ -1186,7 +1189,7 @@ export default function AdminPage() {
                             <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white bg-blue-500">Pending Review</span>
                           )}
                         </div>
-                        <p className="text-sm text-gray-500 mt-0.5">₹{l.price} · {l.area}, {l.city}</p>
+                        <p className="text-sm text-gray-500 mt-0.5">{l.priceRangeEnabled && l.priceMax ? `₹${l.price} – ₹${l.priceMax}` : `₹${l.price}`} · {l.area}, {l.city}</p>
                         <p className="text-xs text-gray-400 mt-0.5">Seller: {l.seller?.name || 'Unknown'} · {l.seller?.phone}</p>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
@@ -1236,6 +1239,9 @@ export default function AdminPage() {
 
           {/* ── FOOD ── */}
           {section === 'food' && <PlaceAdminSection type="FOOD" />}
+
+          {/* ── SERVICES ── */}
+          {section === 'services' && <ServiceAdminSection />}
 
           {/* ── CATEGORIES ── */}
           {section === 'categories' && <CategoryAdminSection />}

@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, Phone, Loader2, User } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
-import { formatPrice, LISTING_CONDITION_LABELS } from '@/lib/utils';
+import { formatListingPrice, LISTING_CONDITION_LABELS } from '@/lib/utils';
 import { useCategories } from '@/hooks/useCategories';
 import { useAuthStore } from '@/store/auth';
 import ContactRequestModal from '@/components/listing/ContactRequestModal';
@@ -91,7 +91,7 @@ export default function ListingDetailPage({ params }: { params: Promise<{ id: st
               {LISTING_CONDITION_LABELS[listing.condition] || listing.condition}
             </span>
             <h1 className="text-2xl font-black text-gray-900 leading-tight mt-2">{listing.title}</h1>
-            <p className="text-3xl font-black text-gray-900 mt-3">{formatPrice(listing.price)}</p>
+            <p className="text-3xl font-black text-gray-900 mt-3">{formatListingPrice(listing)}</p>
 
             {listing.description && (
               <p className="text-sm text-gray-600 mt-3 leading-relaxed">{listing.description}</p>

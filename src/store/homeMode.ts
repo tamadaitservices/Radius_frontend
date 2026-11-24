@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export type HomeMode = 'shops' | 'preowned' | 'places' | 'food';
+export type HomeMode = 'all' | 'shops' | 'preowned' | 'places' | 'food' | 'services';
 
 interface HomeModeState {
   mode: HomeMode;
@@ -8,6 +8,6 @@ interface HomeModeState {
 }
 
 export const useHomeModeStore = create<HomeModeState>()((set) => ({
-  mode: 'shops',
+  mode: 'all',
   setMode: (mode) => set({ mode }),
 }));

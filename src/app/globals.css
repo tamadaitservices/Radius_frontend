@@ -36,6 +36,7 @@
   --m-preowned: #3478f6; --m-preowned-on: #ffffff;
   --m-places: #ffc928;   --m-places-on: #111111;
   --m-food: #e23744;     --m-food-on: #ffffff;
+  --m-services: #0d9488; --m-services-on: #ffffff;
 
   /* Light mode */
   --background: #fffbf7;
@@ -105,6 +106,11 @@ html[data-mode='places'] {
   --page-top: #fff0b3; --page-bottom: #ffffff;
   --tint-1: #fff1b8; --tint-2: #fff6d3; --tint-3: #ffefa0; --tint-4: #fff9e0; --tint-5: #ffeba3;
 }
+html[data-mode='services'] {
+  --brand: #0d9488; --brand-dark: #0f766e; --brand-ink: #0f766e; --brand-light: #ccfbf1; --on-brand: #ffffff;
+  --page-top: #d5f5f1; --page-bottom: #ffffff;
+  --tint-1: #ccfbf1; --tint-2: #d9f7f2; --tint-3: #c4f1ea; --tint-4: #e0faf6; --tint-5: #bfefe6;
+}
 html[data-mode='food'] {
   --brand: #e23744; --brand-dark: #c82a37; --brand-ink: #e23744; --brand-light: #ffe3e6; --on-brand: #ffffff;
   --foreground: #1c1c1c;
@@ -113,6 +119,7 @@ html[data-mode='food'] {
 }
 html.dark[data-mode='preowned'] { --brand: #5b93ff; --brand-ink: #8db2ff; --brand-light: #1a2c52; --page-top: #0b1224; --page-bottom: #0b1224; }
 html.dark[data-mode='places']   { --brand: #ffc928; --brand-ink: #ffd75e; --brand-light: #3a3010; --on-brand: #111111; --foreground: #f4f6fb; --page-top: #0b1224; --page-bottom: #0b1224; }
+html.dark[data-mode='services'] { --brand: #2dd4bf; --brand-ink: #5eead4; --brand-light: #0f2f2c; --on-brand: #042f2e; --foreground: #f4f6fb; --page-top: #0b1224; --page-bottom: #0b1224; }
 html.dark[data-mode='food']     { --brand: #ff4d5a; --brand-ink: #ff6b76; --brand-light: #3a1a1e; --foreground: #f4f6fb; --page-top: #0b1224; --page-bottom: #0b1224; }
 
 @theme inline {

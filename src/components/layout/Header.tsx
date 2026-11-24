@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { usePathname } from 'next/navigation';
-import { MapPin, ShoppingBag, User, ChevronDown, Shield, Store, LocateFixed, Tag, Landmark, UtensilsCrossed, Search, type LucideIcon } from 'lucide-react';
+import { MapPin, ShoppingBag, User, ChevronDown, Shield, Store, LocateFixed, Tag, Landmark, UtensilsCrossed, Search, Wrench, CalendarCheck, LayoutGrid, type LucideIcon } from 'lucide-react';
 import { useAuthStore } from '@/store/auth';
 import { useLocation } from '@/hooks/useLocation';
 import { useHomeModeStore, type HomeMode } from '@/store/homeMode';
@@ -13,11 +13,14 @@ import dynamic from 'next/dynamic';
 
 const LocationPicker = dynamic(() => import('@/components/home/LocationPicker'), { ssr: false });
 
+// Tab order: All first (newest from everything), then the modules.
 const MODES: { id: HomeMode; label: string; icon: LucideIcon }[] = [
+  { id: 'all', label: 'All', icon: LayoutGrid },
   { id: 'shops', label: 'Shops', icon: Store },
+  { id: 'services', label: 'Services', icon: Wrench },
   { id: 'preowned', label: 'Resale', icon: Tag },
-  { id: 'places', label: 'Places', icon: Landmark },
   { id: 'food', label: 'Food', icon: UtensilsCrossed },
+  { id: 'places', label: 'Places', icon: Landmark },
 ];
 
 type Reveal = { x: number; y: number; r: number; color: string; phase: 'grow' | 'cover' | 'fade' };
@@ -165,6 +168,10 @@ export default function Header() {
                     <Link href="/reservations" className="flex items-center gap-1.5 text-sm font-medium transition-colors" style={{ color: 'var(--text-muted)' }}>
                       <ShoppingBag size={18} />
                       <span className="hidden sm:inline">My Reserves</span>
+                    </Link>
+                    <Link href="/my-bookings" className="flex items-center gap-1.5 text-sm font-medium transition-colors" style={{ color: 'var(--text-muted)' }}>
+                      <CalendarCheck size={18} />
+                      <span className="hidden sm:inline">Bookings</span>
                     </Link>
                     <div className="flex items-center gap-2">
                       <Link href="/profile" className="flex items-center gap-1.5 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
