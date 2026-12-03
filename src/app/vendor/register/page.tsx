@@ -9,6 +9,7 @@ import { Store, Phone, User, Lock, Eye, EyeOff, Mail } from 'lucide-react';
 import api from '@/lib/api';
 import { useAuthStore } from '@/store/auth';
 import FieldError, { fieldBorder } from '@/components/vendor/FieldError';
+import VendorAuthSplit from '@/components/vendor/VendorAuthSplit';
 import { requiredText, mobileError, emailError, passwordError, visibleError, firstProblem } from '@/lib/validators';
 
 export default function VendorRegisterPage() {
@@ -70,17 +71,18 @@ export default function VendorRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-10">
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm w-full max-w-md p-8">
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: 'var(--ry-green-light)' }}>
-            <Store size={28} style={{ color: 'var(--ry-green)' }} />
+    <VendorAuthSplit>
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm w-full max-w-md p-8 lg:m-auto lg:max-w-xl lg:border-0 lg:shadow-none lg:p-0">
+        <div className="text-center mb-8 lg:text-left">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 lg:hidden" style={{ backgroundColor: 'var(--vendor-light)' }}>
+            <Store size={28} style={{ color: 'var(--vendor-ink)' }} />
           </div>
-          <h1 className="text-2xl font-black text-gray-900">List your shop on RadiuYes</h1>
-          <p className="text-sm text-gray-500 mt-1">Free for 6 months. 0% commission. Ever.</p>
+          <h1 className="text-2xl lg:text-3xl font-black text-gray-900">List your shop on RadiuYes</h1>
+          <p className="text-sm text-gray-500 mt-1 lg:hidden">Free for 6 months. 0% commission. Ever.</p>
+          <p className="hidden lg:block text-sm text-gray-500 mt-1">Create your free vendor account.</p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-x-4 lg:gap-y-4 lg:items-start">
           <div>
             <label className="text-sm font-semibold text-gray-700 block mb-1">Mobile Number</label>
             <div className="relative">
@@ -144,7 +146,7 @@ export default function VendorRegisterPage() {
             <FieldError message={shown('shopName')} />
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <label className="text-sm font-semibold text-gray-700 block mb-1">Password</label>
             <div className="relative">
               <Lock size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
@@ -170,24 +172,24 @@ export default function VendorRegisterPage() {
           <button
             onClick={submit}
             disabled={register.isPending}
-            className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50 transition-opacity mt-2"
-            style={{ backgroundColor: 'var(--ry-green)' }}
+            className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50 transition-opacity mt-2 lg:col-span-2"
+            style={{ backgroundColor: 'var(--vendor)' }}
           >
             {register.isPending ? 'Creating account...' : 'Create Free Account'}
           </button>
 
-          <p className="text-xs text-gray-400 text-center">
+          <p className="text-xs text-gray-400 text-center lg:col-span-2">
             By registering you agree to RadiuYes vendor terms. No payment required.
           </p>
         </div>
 
         <div className="mt-6 pt-4 border-t border-gray-100 text-center text-sm text-gray-500">
           Already have an account?{' '}
-          <Link href="/vendor/login" className="font-semibold" style={{ color: 'var(--ry-green)' }}>
+          <Link href="/vendor/login" className="font-semibold" style={{ color: 'var(--vendor-ink)' }}>
             Log in
           </Link>
         </div>
       </div>
-    </div>
+    </VendorAuthSplit>
   );
 }

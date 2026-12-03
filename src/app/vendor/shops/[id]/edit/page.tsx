@@ -135,7 +135,7 @@ export default function EditShopPage() {
   };
 
   if (!isVendor) return null;
-  if (isLoading) return <div className="flex justify-center py-20"><Loader2 className="animate-spin text-green-600" size={36} /></div>;
+  if (isLoading) return <div className="flex justify-center py-20"><Loader2 className="animate-spin text-vendor-ink" size={36} /></div>;
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
@@ -153,7 +153,7 @@ export default function EditShopPage() {
         {/* Cover image */}
         <div>
           <label className="text-sm font-semibold text-gray-700 block mb-2">Cover Image</label>
-          <label className="relative block w-full h-32 rounded-xl overflow-hidden bg-gray-100 cursor-pointer group border-2 border-dashed border-gray-200 hover:border-green-400 transition-colors">
+          <label className="relative block w-full h-32 rounded-xl overflow-hidden bg-gray-100 cursor-pointer group border-2 border-dashed border-gray-200 hover:border-vendor transition-colors">
             {coverImage ? (
               <Image src={coverImage} alt="Cover" fill className="object-cover" sizes="100vw" />
             ) : (
@@ -167,7 +167,7 @@ export default function EditShopPage() {
             </div>
             {uploadCover.isPending && (
               <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
-                <Loader2 size={24} className="animate-spin text-green-600" />
+                <Loader2 size={24} className="animate-spin text-vendor-ink" />
               </div>
             )}
             <input type="file" accept="image/*" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; if (f) cropImage(f, 'cover').then((c) => c && uploadCover.mutate(c)); e.target.value = ''; }} />
@@ -187,7 +187,7 @@ export default function EditShopPage() {
         </div>
         <div>
           <label className="text-sm font-semibold text-gray-700 block mb-1">Category *</label>
-          <select value={form.category} onChange={set('category')} className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm bg-white">
+          <select value={form.category} onChange={set('category')} className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm bg-white">
             {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
           </select>
         </div>
@@ -199,18 +199,18 @@ export default function EditShopPage() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="text-sm font-semibold text-gray-700 block mb-1">Area *</label>
-            <select value={form.area} onChange={set('area')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm bg-white">
+            <select value={form.area} onChange={set('area')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm bg-white">
               {AREAS.map((a) => <option key={a}>{a}</option>)}
             </select>
           </div>
           <div>
             <label className="text-sm font-semibold text-gray-700 block mb-1">City</label>
-            <input value={form.city} onChange={set('city')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm" />
+            <input value={form.city} onChange={set('city')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm" />
           </div>
         </div>
         <div>
           <label className="text-sm font-semibold text-gray-700 block mb-1">Location (GPS)</label>
-          <button type="button" onClick={detectLocation} disabled={locating} className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border-2 mb-2 transition-colors" style={{ borderColor: 'var(--ry-green)', color: 'var(--ry-green)' }}>
+          <button type="button" onClick={detectLocation} disabled={locating} className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border-2 mb-2 transition-colors" style={{ borderColor: 'var(--vendor)', color: 'var(--vendor-ink)' }}>
             {locating ? <Loader2 size={14} className="animate-spin" /> : <MapPin size={14} />}
             {locating ? 'Detecting...' : 'Update My Location'}
           </button>
@@ -244,7 +244,7 @@ export default function EditShopPage() {
             <FieldError message={errors.closing} />
           </div>
         </div>
-        <button onClick={submit} disabled={save.isPending} className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50" style={{ backgroundColor: 'var(--ry-green)' }}>
+        <button onClick={submit} disabled={save.isPending} className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50" style={{ backgroundColor: 'var(--vendor)' }}>
           {save.isPending ? 'Saving...' : 'Save Changes'}
         </button>
       </div>

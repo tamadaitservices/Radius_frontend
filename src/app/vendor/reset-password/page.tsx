@@ -42,7 +42,7 @@ function ResetPasswordForm() {
           <AlertCircle size={48} className="mx-auto mb-4 text-red-500" />
           <h2 className="text-lg font-bold text-gray-900 mb-2">Invalid Link</h2>
           <p className="text-sm text-gray-500 mb-6">This reset link is missing or malformed.</p>
-          <Link href="/vendor/forgot-password" className="text-sm font-semibold" style={{ color: 'var(--ry-green)' }}>
+          <Link href="/vendor/forgot-password" className="text-sm font-semibold" style={{ color: 'var(--vendor-ink)' }}>
             Request a new link →
           </Link>
         </div>
@@ -62,8 +62,8 @@ function ResetPasswordForm() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm w-full max-w-sm p-8">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: 'var(--ry-green-light)' }}>
-            <Store size={28} style={{ color: 'var(--ry-green)' }} />
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: 'var(--vendor-light)' }}>
+            <Store size={28} style={{ color: 'var(--vendor-ink)' }} />
           </div>
           <h1 className="text-2xl font-black text-gray-900">Set New Password</h1>
           <p className="text-sm text-gray-500 mt-1">Choose a strong password for your vendor account</p>
@@ -87,7 +87,7 @@ function ResetPasswordForm() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min 8 characters"
                   autoFocus
-                  className="w-full pl-9 pr-10 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm"
+                  className="w-full pl-9 pr-10 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm"
                 />
                 <button
                   type="button"
@@ -110,7 +110,7 @@ function ResetPasswordForm() {
                   onChange={(e) => setConfirm(e.target.value)}
                   placeholder="Repeat password"
                   className={`w-full pl-9 pr-4 py-2.5 border-2 rounded-xl focus:outline-none text-sm ${
-                    confirm && password !== confirm ? 'border-red-300 focus:border-red-400' : 'border-gray-200 focus:border-green-600'
+                    confirm && password !== confirm ? 'border-red-300 focus:border-red-400' : 'border-gray-200 focus:border-vendor'
                   }`}
                   onKeyDown={(e) => e.key === 'Enter' && submit()}
                 />
@@ -122,7 +122,7 @@ function ResetPasswordForm() {
               onClick={submit}
               disabled={reset.isPending}
               className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50"
-              style={{ backgroundColor: 'var(--ry-green)' }}
+              style={{ backgroundColor: 'var(--vendor)' }}
             >
               {reset.isPending ? 'Resetting...' : 'Reset Password'}
             </button>
@@ -141,7 +141,7 @@ function ResetPasswordForm() {
 
 export default function VendorResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin text-green-600" size={28} /></div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center"><Loader2 className="animate-spin text-vendor-ink" size={28} /></div>}>
       <ResetPasswordForm />
     </Suspense>
   );

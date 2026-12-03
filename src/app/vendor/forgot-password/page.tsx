@@ -28,8 +28,8 @@ export default function VendorForgotPasswordPage() {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm w-full max-w-sm p-8">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: 'var(--ry-green-light)' }}>
-            <Store size={28} style={{ color: 'var(--ry-green)' }} />
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: 'var(--vendor-light)' }}>
+            <Store size={28} style={{ color: 'var(--vendor-ink)' }} />
           </div>
           <h1 className="text-2xl font-black text-gray-900">Forgot Password</h1>
           <p className="text-sm text-gray-500 mt-1">We'll send a reset link to your email</p>
@@ -45,7 +45,7 @@ export default function VendorForgotPasswordPage() {
             <Link
               href="/vendor/login"
               className="text-sm font-semibold"
-              style={{ color: 'var(--ry-green)' }}
+              style={{ color: 'var(--vendor-ink)' }}
             >
               ← Back to Login
             </Link>
@@ -62,7 +62,7 @@ export default function VendorForgotPasswordPage() {
                   onChange={(e) => setEmail(e.target.value.trim())}
                   placeholder="you@example.com"
                   autoFocus
-                  className="w-full pl-9 pr-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm"
+                  className="w-full pl-9 pr-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm"
                   onKeyDown={(e) => e.key === 'Enter' && validEmail && forgot.mutate()}
                 />
               </div>
@@ -72,7 +72,7 @@ export default function VendorForgotPasswordPage() {
               onClick={() => forgot.mutate()}
               disabled={!validEmail || forgot.isPending}
               className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50"
-              style={{ backgroundColor: 'var(--ry-green)' }}
+              style={{ backgroundColor: 'var(--vendor)' }}
             >
               {forgot.isPending ? 'Sending...' : 'Send Reset Link'}
             </button>

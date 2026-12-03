@@ -372,14 +372,14 @@ export default function VendorDashboard() {
 
       {/* SIDEBAR */}
       <aside className={`fixed top-0 left-0 h-full z-50 flex flex-col transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 lg:static lg:z-auto`}
-        style={{ width: '260px', background: '#0f3d2e', flexShrink: 0 }}>
+        style={{ width: '260px', background: 'var(--vendor-navy)', flexShrink: 0 }}>
 
         {/* Logo */}
         <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
-          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-black text-lg" style={{ background: '#16a34a' }}>R</div>
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-white font-black text-lg" style={{ background: 'var(--vendor)' }}>R</div>
           <div>
             <p className="text-white font-black text-base leading-none">RadiuYes</p>
-            <p className="text-green-400 text-xs font-medium mt-0.5">Vendor Panel</p>
+            <p className="text-orange-300 text-xs font-medium mt-0.5">Vendor Panel</p>
           </div>
           <button className="ml-auto lg:hidden text-white/60 hover:text-white" onClick={() => setSidebarOpen(false)}><X size={18} /></button>
         </div>
@@ -397,14 +397,14 @@ export default function VendorDashboard() {
                     onClick={() => { setSection(item.id); setSidebarOpen(false); }}
                     className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl mb-0.5 text-sm font-semibold transition-all"
                     style={{ color: active ? '#fff' : 'rgba(255,255,255,0.6)', background: active ? 'rgba(255,255,255,0.12)' : 'transparent' }}>
-                    <span style={{ color: active ? '#4ade80' : 'rgba(255,255,255,0.4)' }}>{item.icon}</span>
+                    <span style={{ color: active ? '#ff9a5c' : 'rgba(255,255,255,0.4)' }}>{item.icon}</span>
                     {item.label}
                     {isPending && (
                       <span className="ml-auto bg-orange-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">
                         {(reservations ?? []).filter((r: any) => r.status === 'PENDING').length}
                       </span>
                     )}
-                    {active && !isPending && <ChevronRight size={14} className="ml-auto" style={{ color: '#4ade80' }} />}
+                    {active && !isPending && <ChevronRight size={14} className="ml-auto" style={{ color: '#ff9a5c' }} />}
                   </button>
                 );
               })}
@@ -457,7 +457,7 @@ export default function VendorDashboard() {
                 {dashboard.shops[0].isOpen ? 'Open' : 'Closed'}
               </button>
             )}
-            <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ background: '#16a34a' }}>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ background: 'var(--vendor)' }}>
               {user?.name?.[0] ?? 'V'}
             </div>
           </div>
@@ -486,12 +486,12 @@ export default function VendorDashboard() {
           {section === 'dashboard' && (
             <div className="space-y-6">
               {dashLoading
-                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-green-600" size={28} /></div>
+                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-vendor-ink" size={28} /></div>
                 : <>
                   {/* Stat cards */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
-                      { label: 'Products', value: dashboard?.shops?.[0]?._count?.products ?? 0, icon: <Package size={22} />, bg: '#10b981' },
+                      { label: 'Products', value: dashboard?.shops?.[0]?._count?.products ?? 0, icon: <Package size={22} />, bg: 'var(--vendor)' },
                       { label: 'Total Reservations', value: dashboard?.totalReservations ?? 0, icon: <Bell size={22} />, bg: '#f59e0b' },
                       { label: 'Pending', value: dashboard?.pendingReservations ?? 0, icon: <ShoppingBag size={22} />, bg: '#ef4444' },
                       { label: 'Rating', value: `${(dashboard?.shops?.[0]?.rating ?? 0).toFixed(1)} ★`, icon: <Star size={22} />, bg: '#8b5cf6' },
@@ -515,7 +515,7 @@ export default function VendorDashboard() {
                       <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
                         <div className="flex items-center justify-between mb-4">
                           <h2 className="font-bold text-gray-900">My Shop</h2>
-                          <button onClick={() => setSection('shop')} className="text-xs text-green-600 font-bold hover:underline">Edit →</button>
+                          <button onClick={() => setSection('shop')} className="text-xs text-vendor-ink font-bold hover:underline">Edit →</button>
                         </div>
                         {/* Cover image */}
                         {dashboard.shops[0].coverImage && (
@@ -545,7 +545,7 @@ export default function VendorDashboard() {
                         <h2 className="font-bold text-gray-900 flex items-center gap-2">
                           <Bell size={16} className="text-orange-500" /> Recent Reservations
                         </h2>
-                        <button onClick={() => setSection('reservations')} className="text-xs text-green-600 font-bold hover:underline">View all →</button>
+                        <button onClick={() => setSection('reservations')} className="text-xs text-vendor-ink font-bold hover:underline">View all →</button>
                       </div>
                       {!(reservations?.length)
                         ? <p className="text-sm text-gray-400 text-center py-6">No reservations yet</p>
@@ -573,7 +573,7 @@ export default function VendorDashboard() {
           {section === 'shop' && (
             <div className="space-y-5 max-w-2xl">
               {dashLoading
-                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-green-600" size={28} /></div>
+                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-vendor-ink" size={28} /></div>
                 : !dashboard?.shops?.[0]
                   ? <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center text-gray-400">No shop found. Contact admin.</div>
                   : (() => {
@@ -589,7 +589,7 @@ export default function VendorDashboard() {
                                 : <div className="flex items-center justify-center h-full text-gray-400"><ImagePlus size={32} /></div>
                               }
                             </div>
-                            <label className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-bold cursor-pointer w-fit">
+                            <label className="flex items-center gap-2 px-4 py-2 bg-vendor hover:bg-vendor-dark text-white rounded-xl text-sm font-bold cursor-pointer w-fit">
                               <ImagePlus size={16} /> {shop.coverImage ? 'Replace Image' : 'Upload Image'}
                               <input type="file" accept="image/*" className="sr-only" ref={shopImageRef}
                                 onChange={(e) => { const f = e.target.files?.[0]; if (f) cropImage(f, 'cover').then((c) => c && uploadShopImage.mutate(c)); e.target.value = ''; }} />
@@ -604,7 +604,7 @@ export default function VendorDashboard() {
                             <div className="flex items-center justify-between mb-3">
                               <h2 className="font-bold text-gray-900">Gallery</h2>
                               {(shop.images?.length ?? 0) < 8 && (
-                                <label className="flex items-center gap-1.5 px-3 py-1.5 bg-green-600 hover:bg-green-700 text-white rounded-xl text-xs font-bold cursor-pointer">
+                                <label className="flex items-center gap-1.5 px-3 py-1.5 bg-vendor hover:bg-vendor-dark text-white rounded-xl text-xs font-bold cursor-pointer">
                                   <ImagePlus size={13} /> Add Photo
                                   <input type="file" accept="image/*" className="sr-only"
                                     onChange={(e) => { const f = e.target.files?.[0]; if (f) checkImageOrToast(f, 'gallery').then((ok) => ok && uploadGalleryImage.mutate(f)); e.target.value = ''; }} />
@@ -638,7 +638,7 @@ export default function VendorDashboard() {
                                   </button>
                                 : <div className="flex gap-2">
                                     <button onClick={() => { const problem = shopFormProblem(shopForm); if (problem) { toast.error(problem, { duration: 6000 }); return; } updateShop.mutate(); }} disabled={updateShop.isPending}
-                                      className="flex items-center gap-1.5 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-bold disabled:opacity-50">
+                                      className="flex items-center gap-1.5 px-4 py-2 bg-vendor hover:bg-vendor-dark text-white rounded-xl text-sm font-bold disabled:opacity-50">
                                       {updateShop.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Save
                                     </button>
                                     <button onClick={() => setShopEditing(false)} className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-sm font-bold">Cancel</button>
@@ -669,41 +669,41 @@ export default function VendorDashboard() {
                                 <div className="grid grid-cols-2 gap-3">
                                   <div className="col-span-2">
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Shop Name</label>
-                                    <input value={shopForm.name} onChange={e => setShopForm(f => ({ ...f, name: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                                    <input value={shopForm.name} onChange={e => setShopForm(f => ({ ...f, name: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                                   </div>
                                   <div>
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Category</label>
-                                    <select value={shopForm.category} onChange={e => setShopForm(f => ({ ...f, category: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800">
+                                    <select value={shopForm.category} onChange={e => setShopForm(f => ({ ...f, category: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800">
                                       {CATEGORY_LIST.map(c => <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>)}
                                     </select>
                                   </div>
                                   <div>
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Area</label>
-                                    <input value={shopForm.area} onChange={e => setShopForm(f => ({ ...f, area: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                                    <input value={shopForm.area} onChange={e => setShopForm(f => ({ ...f, area: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                                   </div>
                                   <div className="col-span-2">
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Description</label>
-                                    <textarea value={shopForm.description} onChange={e => setShopForm(f => ({ ...f, description: e.target.value }))} rows={2} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800 resize-none" />
+                                    <textarea value={shopForm.description} onChange={e => setShopForm(f => ({ ...f, description: e.target.value }))} rows={2} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800 resize-none" />
                                   </div>
                                   <div className="col-span-2">
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Address</label>
-                                    <input value={shopForm.address} onChange={e => setShopForm(f => ({ ...f, address: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                                    <input value={shopForm.address} onChange={e => setShopForm(f => ({ ...f, address: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                                   </div>
                                   <div>
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Phone</label>
-                                    <input type="tel" inputMode="numeric" maxLength={10} value={shopForm.phone} onChange={e => setShopForm(f => ({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 10) }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                                    <input type="tel" inputMode="numeric" maxLength={10} value={shopForm.phone} onChange={e => setShopForm(f => ({ ...f, phone: e.target.value.replace(/\D/g, '').slice(0, 10) }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                                   </div>
                                   <div>
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">WhatsApp</label>
-                                    <input type="tel" inputMode="numeric" maxLength={10} value={shopForm.whatsapp} onChange={e => setShopForm(f => ({ ...f, whatsapp: e.target.value.replace(/\D/g, '').slice(0, 10) }))} placeholder="Optional" className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                                    <input type="tel" inputMode="numeric" maxLength={10} value={shopForm.whatsapp} onChange={e => setShopForm(f => ({ ...f, whatsapp: e.target.value.replace(/\D/g, '').slice(0, 10) }))} placeholder="Optional" className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                                   </div>
                                   <div>
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Opening Time</label>
-                                    <input type="time" value={shopForm.openingTime} onChange={e => setShopForm(f => ({ ...f, openingTime: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                                    <input type="time" value={shopForm.openingTime} onChange={e => setShopForm(f => ({ ...f, openingTime: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                                   </div>
                                   <div>
                                     <label className="text-xs font-semibold text-gray-500 block mb-1">Closing Time</label>
-                                    <input type="time" value={shopForm.closingTime} onChange={e => setShopForm(f => ({ ...f, closingTime: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                                    <input type="time" value={shopForm.closingTime} onChange={e => setShopForm(f => ({ ...f, closingTime: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                                   </div>
                                 </div>
                               </div>
@@ -723,21 +723,21 @@ export default function VendorDashboard() {
                 <p className="text-sm text-gray-500">{products?.length ?? 0} products</p>
                 <button
                   onClick={() => { setEditingProduct(null); setProductForm({ name:'', description:'', price:'', mrp:'', tags:'', reservationEnabled: true, hidePrice: false }); setNewProductImageFile(null); setNewProductImagePreview(null); setShowProductForm(true); }}
-                  className="flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-xl text-sm font-bold">
+                  className="flex items-center gap-2 px-4 py-2 bg-vendor hover:bg-vendor-dark text-white rounded-xl text-sm font-bold">
                   <Plus size={15} /> Add Product
                 </button>
               </div>
 
               {/* Product create/edit form */}
               {showProductForm && (
-                <div className="bg-white rounded-2xl border-2 border-green-200 p-5 shadow-sm">
+                <div className="bg-white rounded-2xl border-2 border-vendor p-5 shadow-sm">
                   <h3 className="font-bold text-gray-900 mb-4">{editingProduct ? 'Edit Product' : 'Add New Product'}</h3>
 
                   {/* Image upload (create only) */}
                   {!editingProduct && (
                     <div className="mb-4">
                       <label className="text-xs font-semibold text-gray-500 block mb-1.5">Product Image</label>
-                      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-green-500 transition-colors overflow-hidden" style={{ height: newProductImagePreview ? 'auto' : '80px' }}>
+                      <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:border-vendor transition-colors overflow-hidden" style={{ height: newProductImagePreview ? 'auto' : '80px' }}>
                         {newProductImagePreview
                           ? <div className="relative w-full" style={{ height: '160px' }}><Image src={newProductImagePreview} alt="preview" fill className="object-cover rounded-xl" sizes="400px" /></div>
                           : <div className="flex flex-col items-center gap-1 py-3 text-gray-400"><ImagePlus size={22} /><p className="text-xs font-medium">Click to upload</p></div>
@@ -752,23 +752,23 @@ export default function VendorDashboard() {
                   <div className="grid grid-cols-2 gap-3">
                     <div className="col-span-2">
                       <label className="text-xs font-semibold text-gray-500 block mb-1">Product Name *</label>
-                      <input value={productForm.name} onChange={e => setProductForm(f => ({ ...f, name: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                      <input value={productForm.name} onChange={e => setProductForm(f => ({ ...f, name: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                     </div>
                     <div className="col-span-2">
                       <label className="text-xs font-semibold text-gray-500 block mb-1">Description</label>
-                      <textarea value={productForm.description} onChange={e => setProductForm(f => ({ ...f, description: e.target.value }))} rows={2} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800 resize-none" />
+                      <textarea value={productForm.description} onChange={e => setProductForm(f => ({ ...f, description: e.target.value }))} rows={2} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800 resize-none" />
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-gray-500 block mb-1">Price (₹) *</label>
-                      <input type="number" value={productForm.price} onChange={e => setProductForm(f => ({ ...f, price: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" min="0" />
+                      <input type="number" value={productForm.price} onChange={e => setProductForm(f => ({ ...f, price: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" min="0" />
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-gray-500 block mb-1">MRP (₹) — original price</label>
-                      <input type="number" value={productForm.mrp} onChange={e => setProductForm(f => ({ ...f, mrp: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" min="0" placeholder="Optional" />
+                      <input type="number" value={productForm.mrp} onChange={e => setProductForm(f => ({ ...f, mrp: e.target.value }))} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" min="0" placeholder="Optional" />
                     </div>
                     <div className="col-span-2">
                       <label className="text-xs font-semibold text-gray-500 block mb-1">Tags (comma-separated)</label>
-                      <input value={productForm.tags} onChange={e => setProductForm(f => ({ ...f, tags: e.target.value }))} placeholder="e.g. organic, fresh, local" className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                      <input value={productForm.tags} onChange={e => setProductForm(f => ({ ...f, tags: e.target.value }))} placeholder="e.g. organic, fresh, local" className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                     </div>
                     <div className="col-span-2">
                       <label className={`flex items-center gap-2 text-sm font-semibold ${categoryAllowsReservation ? 'text-gray-700 cursor-pointer' : 'text-gray-400'}`}>
@@ -777,7 +777,7 @@ export default function VendorDashboard() {
                           checked={categoryAllowsReservation && productForm.reservationEnabled}
                           disabled={!categoryAllowsReservation}
                           onChange={e => setProductForm(f => ({ ...f, reservationEnabled: e.target.checked }))}
-                          className="w-4 h-4 accent-green-600"
+                          className="w-4 h-4 accent-vendor"
                         />
                         Allow customers to reserve this item
                       </label>
@@ -786,7 +786,7 @@ export default function VendorDashboard() {
                           type="checkbox"
                           checked={productForm.hidePrice}
                           onChange={e => setProductForm(f => ({ ...f, hidePrice: e.target.checked }))}
-                          className="w-4 h-4 accent-green-600"
+                          className="w-4 h-4 accent-vendor"
                         />
                         Don&apos;t show the price to customers
                       </label>
@@ -806,7 +806,7 @@ export default function VendorDashboard() {
                         editingProduct ? updateProduct.mutate() : createProduct.mutate();
                       }}
                       disabled={createProduct.isPending || updateProduct.isPending}
-                      className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white font-bold text-sm bg-green-600 hover:bg-green-700 disabled:opacity-50">
+                      className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white font-bold text-sm bg-vendor hover:bg-vendor-dark disabled:opacity-50">
                       {(createProduct.isPending || updateProduct.isPending) ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                       {editingProduct ? 'Save Changes' : 'Add Product'}
                     </button>
@@ -817,7 +817,7 @@ export default function VendorDashboard() {
 
               {/* Product list */}
               {productsLoading
-                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-green-600" size={28} /></div>
+                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-vendor-ink" size={28} /></div>
                 : (products ?? []).length === 0
                   ? <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center text-gray-400 text-sm">No products yet. Add your first product.</div>
                   : <div className="space-y-3">
@@ -840,7 +840,7 @@ export default function VendorDashboard() {
                                 </span>
                               </div>
                               <div className="flex items-center gap-2 mt-0.5">
-                                <p className="text-sm font-bold text-green-700">₹{p.price}{p.hidePrice && <span className="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 align-middle">hidden</span>}</p>
+                                <p className="text-sm font-bold text-vendor-ink">₹{p.price}{p.hidePrice && <span className="ml-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 align-middle">hidden</span>}</p>
                                 {p.mrp && <p className="text-xs text-gray-400 line-through">₹{p.mrp}</p>}
                                 {p.mrp && p.mrp > p.price && (
                                   <span className="text-xs font-bold text-amber-600">{Math.round((1 - p.price / p.mrp) * 100)}% off</span>
@@ -897,7 +897,7 @@ export default function VendorDashboard() {
               </div>
 
               {resLoading
-                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-green-600" size={28} /></div>
+                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-vendor-ink" size={28} /></div>
                 : (reservations ?? []).filter((r: any) => resFilter === 'ALL' || r.status === resFilter).length === 0
                   ? <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center text-gray-400 text-sm">No reservations found.</div>
                   : <div className="space-y-3">
@@ -969,7 +969,7 @@ export default function VendorDashboard() {
                                   </div>
                                 )}
                               </div>
-                              {r.agreedPrice && <p className="text-sm font-bold text-green-700 flex-shrink-0">₹{r.agreedPrice}</p>}
+                              {r.agreedPrice && <p className="text-sm font-bold text-vendor-ink flex-shrink-0">₹{r.agreedPrice}</p>}
                             </div>
                           </div>
                         ))
@@ -984,7 +984,7 @@ export default function VendorDashboard() {
             <div className="space-y-3">
               <p className="text-sm text-gray-500 mb-2">{reviews?.length ?? 0} reviews</p>
               {reviewsLoading
-                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-green-600" size={28} /></div>
+                ? <div className="flex justify-center py-16"><Loader2 className="animate-spin text-vendor-ink" size={28} /></div>
                 : (reviews ?? []).length === 0
                   ? <div className="bg-white rounded-2xl border border-gray-100 p-10 text-center text-gray-400 text-sm">No reviews yet.</div>
                   : (reviews ?? []).map((r: any) => (
@@ -1023,7 +1023,7 @@ export default function VendorDashboard() {
               <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
                 <h2 className="font-bold text-gray-900 mb-4 flex items-center gap-2"><User size={18} className="text-blue-500" /> Profile</h2>
                 {profileLoading
-                  ? <div className="flex justify-center py-8"><Loader2 className="animate-spin text-green-600" size={24} /></div>
+                  ? <div className="flex justify-center py-8"><Loader2 className="animate-spin text-vendor-ink" size={24} /></div>
                   : <div className="space-y-3">
                       <div>
                         <label className="text-xs font-semibold text-gray-500 block mb-1">Phone Number</label>
@@ -1033,14 +1033,14 @@ export default function VendorDashboard() {
                         <label className="text-xs font-semibold text-gray-500 block mb-1">Full Name</label>
                         <input value={profileForm.name || profile?.name || ''} onChange={e => setProfileForm(f => ({ ...f, name: e.target.value }))}
                           onFocus={() => { if (!profileForm.name) setProfileForm(f => ({ ...f, name: profile?.name ?? '' })); }}
-                          className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                          className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                       </div>
                       <div>
                         <label className="text-xs font-semibold text-gray-500 block mb-1">Plan</label>
                         <span className="inline-block text-xs font-bold bg-purple-100 text-purple-700 px-3 py-1 rounded-lg">{profile?.plan ?? '—'}</span>
                       </div>
                       <button onClick={() => updateProfile.mutate()} disabled={updateProfile.isPending || !profileForm.name}
-                        className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white font-bold text-sm bg-green-600 hover:bg-green-700 disabled:opacity-50">
+                        className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-white font-bold text-sm bg-vendor hover:bg-vendor-dark disabled:opacity-50">
                         {updateProfile.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Save Profile
                       </button>
                     </div>
@@ -1055,7 +1055,7 @@ export default function VendorDashboard() {
                     <label className="text-xs font-semibold text-gray-500 block mb-1">Current Password</label>
                     <div className="relative">
                       <input type={showCurrentPass ? 'text' : 'password'} value={passwordForm.currentPassword} onChange={e => setPasswordForm(f => ({ ...f, currentPassword: e.target.value }))}
-                        className="w-full pl-3 pr-10 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                        className="w-full pl-3 pr-10 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                       <button type="button" onClick={() => setShowCurrentPass(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
                         {showCurrentPass ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
@@ -1065,7 +1065,7 @@ export default function VendorDashboard() {
                     <label className="text-xs font-semibold text-gray-500 block mb-1">New Password</label>
                     <div className="relative">
                       <input type={showNewPass ? 'text' : 'password'} value={passwordForm.newPassword} onChange={e => setPasswordForm(f => ({ ...f, newPassword: e.target.value }))}
-                        className="w-full pl-3 pr-10 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                        className="w-full pl-3 pr-10 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                       <button type="button" onClick={() => setShowNewPass(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
                         {showNewPass ? <EyeOff size={15} /> : <Eye size={15} />}
                       </button>
@@ -1074,7 +1074,7 @@ export default function VendorDashboard() {
                   <div>
                     <label className="text-xs font-semibold text-gray-500 block mb-1">Confirm New Password</label>
                     <input type="password" value={passwordForm.confirmPassword} onChange={e => setPasswordForm(f => ({ ...f, confirmPassword: e.target.value }))}
-                      className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none text-gray-800" />
+                      className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none text-gray-800" />
                   </div>
                   <button
                     onClick={() => {

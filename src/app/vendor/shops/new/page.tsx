@@ -167,7 +167,7 @@ export default function NewShopPage() {
         {/* Category */}
         <div>
           <label className="text-sm font-semibold text-gray-700 block mb-1">Category *</label>
-          <select value={form.category} onChange={set('category')} className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm bg-white">
+          <select value={form.category} onChange={set('category')} className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm bg-white">
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
             ))}
@@ -185,13 +185,13 @@ export default function NewShopPage() {
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label className="text-sm font-semibold text-gray-700 block mb-1">Area *</label>
-            <select value={form.area} onChange={set('area')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm bg-white">
+            <select value={form.area} onChange={set('area')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm bg-white">
               {AREAS.map((a) => <option key={a}>{a}</option>)}
             </select>
           </div>
           <div>
             <label className="text-sm font-semibold text-gray-700 block mb-1">City</label>
-            <input value={form.city} onChange={set('city')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm" />
+            <input value={form.city} onChange={set('city')} className="w-full px-3 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm" />
           </div>
         </div>
 
@@ -203,7 +203,7 @@ export default function NewShopPage() {
             onClick={detectLocation}
             disabled={locating}
             className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border-2 mb-2 transition-colors"
-            style={{ borderColor: 'var(--ry-green)', color: 'var(--ry-green)' }}
+            style={{ borderColor: 'var(--vendor)', color: 'var(--vendor-ink)' }}
           >
             {locating ? <Loader2 size={14} className="animate-spin" /> : <MapPin size={14} />}
             {locating ? 'Detecting...' : 'Use My Current Location'}
@@ -252,7 +252,7 @@ export default function NewShopPage() {
           onClick={submit}
           disabled={create.isPending}
           className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50"
-          style={{ backgroundColor: 'var(--ry-green)' }}
+          style={{ backgroundColor: 'var(--vendor)' }}
         >
           {create.isPending ? 'Creating...' : 'Create Shop & Add Products →'}
         </button>

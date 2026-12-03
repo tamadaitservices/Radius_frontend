@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import { Store, Mail, Eye, EyeOff, KeyRound } from 'lucide-react';
 import api, { loginErrorMessage } from '@/lib/api';
 import { useAuthStore } from '@/store/auth';
+import VendorAuthSplit from '@/components/vendor/VendorAuthSplit';
 
 type Step = 'email' | 'otp';
 type Mode = 'otp' | 'password';
@@ -80,13 +81,13 @@ export default function VendorLoginPage() {
   const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm w-full max-w-sm p-8">
-        <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3" style={{ backgroundColor: 'var(--ry-green-light)' }}>
-            <Store size={28} style={{ color: 'var(--ry-green)' }} />
+    <VendorAuthSplit>
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm w-full max-w-sm p-8 m-auto lg:max-w-md lg:border-0 lg:shadow-none lg:p-0">
+        <div className="text-center mb-8 lg:text-left">
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-3 lg:hidden" style={{ backgroundColor: 'var(--vendor-light)' }}>
+            <Store size={28} style={{ color: 'var(--vendor-ink)' }} />
           </div>
-          <h1 className="text-2xl font-black text-gray-900">Vendor Login</h1>
+          <h1 className="text-2xl lg:text-3xl font-black text-gray-900">Vendor Login</h1>
           <p className="text-sm text-gray-500 mt-1">Manage your shop and reservations</p>
         </div>
 
@@ -94,13 +95,13 @@ export default function VendorLoginPage() {
         <div className="flex rounded-xl border border-gray-200 p-1 mb-2">
           <button
             onClick={() => { setMode('password'); setStep('email'); setOtp(''); }}
-            className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${mode === 'password' ? 'bg-green-700 text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${mode === 'password' ? 'bg-vendor text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
           >
             Password
           </button>
           <button
             onClick={() => { setMode('otp'); setStep('email'); setOtp(''); }}
-            className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${mode === 'otp' ? 'bg-green-700 text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            className={`flex-1 py-2 rounded-lg text-sm font-semibold transition-all ${mode === 'otp' ? 'bg-vendor text-white shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
           >
             Email OTP
           </button>
@@ -121,7 +122,7 @@ export default function VendorLoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value.trim())}
                     placeholder="you@example.com"
-                    className="w-full pl-9 pr-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm"
+                    className="w-full pl-9 pr-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm"
                     autoFocus
                     onKeyDown={(e) => e.key === 'Enter' && validEmail && sendOtp.mutate()}
                   />
@@ -131,7 +132,7 @@ export default function VendorLoginPage() {
                 onClick={() => sendOtp.mutate()}
                 disabled={!validEmail || sendOtp.isPending}
                 className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50"
-                style={{ backgroundColor: 'var(--ry-green)' }}
+                style={{ backgroundColor: 'var(--vendor)' }}
               >
                 {sendOtp.isPending ? 'Sending...' : 'Send OTP'}
               </button>
@@ -149,7 +150,7 @@ export default function VendorLoginPage() {
                     value={otp}
                     onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     placeholder="• • • • • •"
-                    className="w-full pl-9 pr-4 text-center py-3 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-2xl font-bold tracking-[0.5em]"
+                    className="w-full pl-9 pr-4 text-center py-3 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-2xl font-bold tracking-[0.5em]"
                     maxLength={6}
                     autoFocus
                     onKeyDown={(e) => e.key === 'Enter' && otp.length === 6 && verifyOtp.mutate()}
@@ -160,7 +161,7 @@ export default function VendorLoginPage() {
                 onClick={() => verifyOtp.mutate()}
                 disabled={otp.length !== 6 || verifyOtp.isPending}
                 className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50"
-                style={{ backgroundColor: 'var(--ry-green)' }}
+                style={{ backgroundColor: 'var(--vendor)' }}
               >
                 {verifyOtp.isPending ? 'Verifying...' : 'Verify & Login'}
               </button>
@@ -171,7 +172,7 @@ export default function VendorLoginPage() {
                 <button
                   onClick={() => sendOtp.mutate()}
                   disabled={sendOtp.isPending}
-                  className="text-green-700 font-semibold hover:underline disabled:opacity-50"
+                  className="text-vendor-ink font-semibold hover:underline disabled:opacity-50"
                 >
                   Resend OTP
                 </button>
@@ -189,14 +190,14 @@ export default function VendorLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value.trim())}
                   placeholder="you@example.com"
-                  className="w-full pl-9 pr-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm"
+                  className="w-full pl-9 pr-4 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm"
                 />
               </div>
             </div>
             <div>
               <div className="flex justify-between mb-1">
                 <label className="text-sm font-semibold text-gray-700">Password</label>
-                <Link href="/vendor/forgot-password" className="text-xs font-medium" style={{ color: 'var(--ry-green)' }}>
+                <Link href="/vendor/forgot-password" className="text-xs font-medium" style={{ color: 'var(--vendor-ink)' }}>
                   Forgot password?
                 </Link>
               </div>
@@ -206,7 +207,7 @@ export default function VendorLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Your password"
-                  className="w-full pl-4 pr-10 py-2.5 border-2 border-gray-200 rounded-xl focus:border-green-600 focus:outline-none text-sm"
+                  className="w-full pl-4 pr-10 py-2.5 border-2 border-gray-200 rounded-xl focus:border-vendor focus:outline-none text-sm"
                   onKeyDown={(e) => e.key === 'Enter' && validEmail && password && passwordLogin.mutate()}
                 />
                 <button type="button" onClick={() => setShowPass((v) => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
@@ -218,7 +219,7 @@ export default function VendorLoginPage() {
               onClick={() => passwordLogin.mutate()}
               disabled={!validEmail || !password || passwordLogin.isPending}
               className="w-full py-3 rounded-xl text-white font-bold text-base disabled:opacity-50"
-              style={{ backgroundColor: 'var(--ry-green)' }}
+              style={{ backgroundColor: 'var(--vendor)' }}
             >
               {passwordLogin.isPending ? 'Logging in...' : 'Login'}
             </button>
@@ -227,11 +228,11 @@ export default function VendorLoginPage() {
 
         <div className="mt-6 pt-4 border-t border-gray-100 text-center text-sm text-gray-500">
           New vendor?{' '}
-          <Link href="/vendor/register" className="font-semibold" style={{ color: 'var(--ry-green)' }}>
+          <Link href="/vendor/register" className="font-semibold" style={{ color: 'var(--vendor-ink)' }}>
             Register free
           </Link>
         </div>
       </div>
-    </div>
+    </VendorAuthSplit>
   );
 }

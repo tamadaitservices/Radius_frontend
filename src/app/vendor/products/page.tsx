@@ -87,7 +87,7 @@ function ProductPhotoGallery({ productId, images, onChange }: { productId: strin
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={busy}
-            className="w-16 h-16 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 hover:border-green-500 hover:text-green-600 disabled:opacity-50 flex-shrink-0"
+            className="w-16 h-16 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 hover:border-vendor hover:text-vendor-ink disabled:opacity-50 flex-shrink-0"
           >
             {busy ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} />}
           </button>
@@ -198,7 +198,7 @@ function ProductForm({
           <FieldError message={errors.mrp} />
         </div>
       </div>
-      <input value={form.tags} onChange={set('tags')} placeholder="Tags: mobile, samsung, charger" className="w-full px-3 py-2 border-2 border-gray-200 rounded-xl text-sm focus:border-green-600 focus:outline-none" />
+      <input value={form.tags} onChange={set('tags')} placeholder="Tags: mobile, samsung, charger" className="w-full px-3 py-2 border-2 border-gray-200 rounded-xl text-sm focus:border-vendor focus:outline-none" />
       <div>
         <label className={`flex items-center gap-2 text-sm font-semibold ${categoryAllowsReservation ? 'text-gray-700 cursor-pointer' : 'text-gray-400'}`}>
           <input
@@ -206,7 +206,7 @@ function ProductForm({
             checked={categoryAllowsReservation && form.reservationEnabled}
             disabled={!categoryAllowsReservation}
             onChange={(e) => setForm((f) => ({ ...f, reservationEnabled: e.target.checked }))}
-            className="w-4 h-4 accent-green-600"
+            className="w-4 h-4 accent-vendor"
           />
           Allow customers to reserve this item
         </label>
@@ -217,7 +217,7 @@ function ProductForm({
 
       {!savedProduct ? (
         <div className="flex gap-2">
-          <button onClick={submit} disabled={save.isPending} className="flex-1 py-2 rounded-xl text-white font-bold text-sm disabled:opacity-50" style={{ backgroundColor: 'var(--ry-green)' }}>
+          <button onClick={submit} disabled={save.isPending} className="flex-1 py-2 rounded-xl text-white font-bold text-sm disabled:opacity-50" style={{ backgroundColor: 'var(--vendor)' }}>
             {save.isPending ? 'Saving...' : 'Save & Add Photos'}
           </button>
           <button onClick={onDone} className="px-4 py-2 rounded-xl border-2 border-gray-200 text-sm font-semibold text-gray-600">Cancel</button>
@@ -245,7 +245,7 @@ function ProductForm({
                 onDone();
               }}
               className="flex-1 py-2 rounded-xl text-white font-bold text-sm"
-              style={{ backgroundColor: 'var(--ry-green)' }}
+              style={{ backgroundColor: 'var(--vendor)' }}
             >
               Done
             </button>
@@ -347,7 +347,7 @@ function ProductsContent() {
     return (
       <div className="text-center py-20">
         <p className="text-gray-500 mb-4">No shop found. Create your shop first.</p>
-        <a href="/vendor/shops/new" className="px-6 py-2 rounded-lg text-white font-semibold" style={{ backgroundColor: 'var(--ry-green)' }}>Add Shop</a>
+        <a href="/vendor/shops/new" className="px-6 py-2 rounded-lg text-white font-semibold" style={{ backgroundColor: 'var(--vendor)' }}>Add Shop</a>
       </div>
     );
   }
@@ -379,7 +379,7 @@ function ProductsContent() {
                 e.target.value = '';
               }}
             />
-            <button onClick={() => setAdding(true)} className="flex items-center gap-2 px-4 py-2 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: 'var(--ry-green)' }}>
+            <button onClick={() => setAdding(true)} className="flex items-center gap-2 px-4 py-2 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: 'var(--vendor)' }}>
               <Plus size={16} /> Add Product
             </button>
           </div>
@@ -394,7 +394,7 @@ function ProductsContent() {
       {/* Shop selector */}
       {shops?.length > 1 && (
         <div className="mb-4">
-          <select className="border-2 border-gray-200 rounded-xl px-3 py-2 text-sm focus:border-green-600 focus:outline-none" onChange={(e) => window.location.href = `/vendor/products?shopId=${e.target.value}`} value={activeShopId}>
+          <select className="border-2 border-gray-200 rounded-xl px-3 py-2 text-sm focus:border-vendor focus:outline-none" onChange={(e) => window.location.href = `/vendor/products?shopId=${e.target.value}`} value={activeShopId}>
             {shops.map((s: any) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </div>
@@ -407,14 +407,14 @@ function ProductsContent() {
         </div>
       )}
 
-      {isLoading && <div className="flex justify-center py-12"><Loader2 className="animate-spin text-green-600" size={32} /></div>}
+      {isLoading && <div className="flex justify-center py-12"><Loader2 className="animate-spin text-vendor-ink" size={32} /></div>}
 
       {!isLoading && !products?.length && !adding && (
         <div className="text-center py-16 bg-white rounded-2xl border border-gray-100">
           <div className="text-4xl mb-3">📦</div>
           <p className="font-bold text-gray-900 mb-1">No products yet</p>
           <p className="text-sm text-gray-500 mb-4">Add your first product so customers can find and reserve it.</p>
-          <button onClick={() => setAdding(true)} className="px-6 py-2 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: 'var(--ry-green)' }}>
+          <button onClick={() => setAdding(true)} className="px-6 py-2 rounded-xl text-white font-semibold text-sm" style={{ backgroundColor: 'var(--vendor)' }}>
             Add First Product
           </button>
         </div>

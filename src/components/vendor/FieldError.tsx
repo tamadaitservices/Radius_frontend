@@ -10,4 +10,4 @@ export default function FieldError({ message }: { message?: string | null }) {
 
 /** Border colour classes for an input: red when it has an error. */
 export const fieldBorder = (error?: string | null) =>
-  error ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-green-600';
+  error ? 'border-red-400 focus:border-red-500' : 'border-gray-200 focus:border-vendor';

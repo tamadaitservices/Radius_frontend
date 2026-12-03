@@ -51,7 +51,7 @@ export default function VendorProfilePage() {
   });
 
   if (!isVendor) return null;
-  if (isLoading) return <div className="flex justify-center py-20"><Loader2 className="animate-spin text-green-600" size={36} /></div>;
+  if (isLoading) return <div className="flex justify-center py-20"><Loader2 className="animate-spin text-vendor-ink" size={36} /></div>;
   if (!vendor) return null;
 
   return (
@@ -66,7 +66,7 @@ export default function VendorProfilePage() {
       {/* Profile info */}
       <div className="bg-white rounded-2xl border border-gray-100 p-6">
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black text-white flex-shrink-0" style={{ backgroundColor: 'var(--ry-green)' }}>
+          <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black text-white flex-shrink-0" style={{ backgroundColor: 'var(--vendor)' }}>
             {(vendor.name?.[0] ?? '?').toUpperCase()}
           </div>
           <div>
@@ -144,7 +144,7 @@ export default function VendorProfilePage() {
             onClick={submit}
             disabled={changePassword.isPending}
             className="w-full py-2.5 rounded-xl text-white font-bold text-sm disabled:opacity-50"
-            style={{ backgroundColor: 'var(--ry-green)' }}
+            style={{ backgroundColor: 'var(--vendor)' }}
           >
             {changePassword.isPending ? 'Changing...' : 'Change Password'}
           </button>

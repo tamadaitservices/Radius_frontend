@@ -8,9 +8,8 @@ export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem('ry-theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const isDark = stored ? stored === 'dark' : prefersDark;
+    // Light unless the visitor has chosen dark with this toggle.
+    const isDark = localStorage.getItem('ry-theme') === 'dark';
     setDark(isDark);
     document.documentElement.classList.toggle('dark', isDark);
     setMounted(true);
